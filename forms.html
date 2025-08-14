@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Clothing Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        nav {
+            background-color: #555;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 5px 15px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .product {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .product img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        .price {
+            color: green;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .buy-btn, .paystack-btn, .whatsapp-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        .buy-btn {
+            background-color: #ff6600;
+        }
+        .buy-btn:hover {
+            background-color: #e65c00;
+        }
+        .paystack-btn {
+            background-color: #008751;
+        }
+        .paystack-btn:hover {
+            background-color: #00663b;
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+        }
+        .whatsapp-btn:hover {
+            background-color: #1DA851;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome To Mr Mateng Clothing Store</h1>
+        <p>Trendy outfits at the best prices</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Contact</a>
+        <a class="whatsapp-btn" href="https://wa.me/2349124455263" target="_blank">Chat on WhatsApp</a>
+    </nav>
+
+    <section class="products">
+        <div class="product">
+            <img src="image/shirt.webp" alt="Shirt">
+            <h2>Casual Shirt</h2>
+            <p class="price">₦200</p>
+            <a class="buy-btn" href="https://wa.me/2349124455263?text=Hello%2C%20I%20want%20to%20order%20the%20Casual%20Shirt%20for%20%E2%82%A625" target="_blank">Order via WhatsApp</a>
+            <button class="paystack-btn" onclick="payWithPaystack(220, 'Casual Shirt')">Pay Now</button>
+        </div>
+        <div class="product">
+            <img src="image/image.jpeg.webp" alt="Trouser"
+             width="450" height="400">
+            <h2>Trouser</h2>
+            <p class="price">₦200</p>
+            <a class="buy-btn" href="https://wa.me/2349124455263?text=Hello%2C%20I%20want%20to%20order%20the%20Summer%20Dress%20for%20%E2%82%A640" target="_blank">Order via WhatsApp</a>
+            <button class="paystack-btn" onclick="payWithPaystack(220, 'Summer Dress')">Pay Now</button>
+        </div>
+        <div class="product">
+            <img src="image/-jacket.webp" alt="Jacket"
+            width="450" height="400">
+            <h2>Denim Jacket</h2>
+            <p class="price">₦200</p>
+            <a class="buy-btn" href="https://wa.me/2349124455263?text=Hello%2C%20I%20want%20to%20order%20the%20Denim%20Jacket%20for%20%E2%82%A650" target="_blank">Order via WhatsApp</a>
+            <button class="paystack-btn" onclick="payWithPaystack(220, 'Denim Jacket')">Pay Now</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>📞 <a href="tel:+2349124455263" style="color:white; text-decoration:none;">Call us: +234 912 445 5263</a> 
+        | 📧 <a href="mailto:mathewojoadeoja@gmail.com" style="color:white; text-decoration:none;">mathewojoadeoja@gmail.com</a></p>
+        <p>&copy; 2025 My Clothing Store. All rights reserved.</p>
+    </footer>
+
+    <!-- Paystack Script -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script>
+        function payWithPaystack(amount, productName) {
+            let handler = PaystackPop.setup({
+                key: 'pk_test_ee7ba4db0b13a9974b0c797e7f2bd5a90189f2fe', // Public Key
+                email: 'customer@email.com', // Customer email
+                amount: amount * 100, // Convert Naira to Kobo
+                currency: 'NGN',
+                ref: ''+Math.floor((Math.random() * 1000000000) + 1), // Unique reference
+                metadata: {
+                    custom_fields: [
+                        {
+                            display_name: "Product",
+                            variable_name: "product_name",
+                            value: productName
+                        }
+                    ]
+                },
+                callback: function(response){
+                    alert('Payment complete! Reference: ' + response.reference);
+                },
+                onClose: function(){
+                    alert('Transaction was not completed.');
+                }
+            });
+            handler.openIframe();
+        }
+    </script>
+
+</body>
+</html>
